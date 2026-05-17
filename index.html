@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Taffi ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 15px;
+        }
+        .box {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 460px;
+            width: 100%;
+            z-index: 10;
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        #step1 { display: block; } /* First screen active */
+        
+        h1 { color: #ff4d6d; margin-bottom: 15px; font-size: 24px; }
+        .subtitle { color: #666; font-size: 14px; margin-bottom: 20px; }
+        
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 10px;
+            width: 90%;
+        }
+        button:active { transform: scale(0.95); }
+
+        /* Cat Intro Styles */
+        .cat-intro { background: #fff0f3; border: 2px dashed #ff4d6d; border-radius: 15px; padding: 20px; margin-bottom: 25px; }
+        .cat-avatar { font-size: 55px; margin-bottom: 10px; animation: bounce 2s infinite; }
+        .cat-bubble { background: white; border-radius: 10px; padding: 12px; font-size: 15px; color: #4a4a4a; line-height: 1.5; }
+
+        /* Battle Arena Styles */
+        .weapon-selection { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .weapon-card { background: #fff0f3; border: 2px solid #ffccd5; padding: 10px; border-radius: 15px; cursor: pointer; width: 85px; }
+        .weapon-card.selected { background: #ff4d6d; border-color: #ff4d6d; color: white; }
+        .weapon-icon { font-size: 28px; margin-bottom: 5px; }
+        .weapon-name { font-size: 11px; font-weight: bold; }
+        .arena { display: flex; justify-content: space-around; align-items: center; background: #fff5f7; border-radius: 15px; padding: 25px 10px; margin-bottom: 15px; border: 1px solid #ffccd5; position: relative; min-height: 160px; }
+        .character { display: flex; flex-direction: column; align-items: center; width: 110px; position: relative; }
+        .char-avatar { font-size: 55px; margin-bottom: 5px; }
+        .char-name { font-size: 13px; font-weight: bold; color: #4a4a4a; background: #ffe5ec; padding: 3px 10px; border-radius: 10px; }
+        .equipped-weapon { position: absolute; font-size: 32px; right: -15px; top: 5px; }
+        .dialogue-box { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px; padding: 12px; min-height: 55px; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #d62828; font-style: italic; font-size: 15px; line-height: 1.4; }
+
+        /* Floating Elements Styling */
+        .element { position: fixed; pointer-events: none; z-index: 5; font-size: 24px; animation: floatUp 4s linear forwards; }
+        .hit-effect { position: absolute; pointer-events: none; font-size: 24px; animation: explode 0.5s ease-out forwards; z-index: 20; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes taffiAttack { 0% { transform: translateX(0); } 50% { transform: translateX(35px) scale(1.05); } 100% { transform: translateX(0); } }
+        @keyframes weaponSwing { 0% { transform: rotate(0deg); } 50% { transform: rotate(-55deg); } 100% { transform: rotate(0deg); } }
+        @keyframes buddyBearHit { 0% { transform: translateX(0); } 20% { transform: translateX(8px) rotate(3deg); filter: sepia(0.5) hue-rotate(320deg); } 40% { transform: translateX(-8px) rotate(-3deg); } 100% { transform: translateX(0); } }
+        @keyframes explode { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--mx), var(--my)) scale(0.5); opacity: 0; } }
+        @keyframes floatUp { 0% { transform: translateY(100vh) scale(0); opacity: 0; } 10% { opacity: 1; transform: translateY(80vh) scale(1); } 100% { transform: translateY(-10vh) scale(0.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <!-- ১. THE ROOM & CAT INTRO (প্রথম পেজ) -->
+    <div class="box" id="step1">
+        <h1>Secret Room Found! 🔍</h1>
+        <p class="subtitle">Someone is hiding inside...</p>
+        <div class="cat-intro">
+            <div class="cat-avatar">🐱🕵️‍♂️</div>
+            <div class="cat-bubble">
+                "Psst! Hey Taffi! Meow~ I found your <b>Buddy Bear</b> hiding inside! He knows you are angry. Do you want to enter and teach him a lesson?"
+            </div>
+        </div>
+        <button onclick="nextStep(1, 2)">Enter Room to Punish Bear 🚪</button>
+    </div>
+
+    <!-- ২. THE REVENGE GAME (দ্বিতীয় পেজ) -->
+    <div class="box" id="step2">
+        <h1>Taffi's Revenge Arena 💥</h1>
+        <p class="subtitle">Pick your weapon and punish Buddy Bear!</p>
+        <div class="weapon-selection">
+            <div class="weapon-card selected" onclick="selectWeapon('🧹', 'Jharu', this)">
+                <div class="weapon-icon">🧹</div>
+                <div class="weapon-name">Jharu</div>
+            </div>
+            <div class="weapon-card" onclick="selectWeapon('📏', 'Scale', this)">
+                <div class="weapon-icon">📏</div>
+                <div class="weapon-name">Scale</div>
+            </div>
+            <div class="weapon-card" onclick="selectWeapon('🖐️', 'Hand', this)">
+                <div class="weapon-icon">🖐️</div>
+                <div class="weapon-name">Hand</div>
+            </div>
+        </div>
+        <div class="arena">
+            <div class="character" id="taffiChar">
+                <div class="char-avatar">👑</div>
+                <div class="char-name">Angry Taffi</div>
+                <div class="equipped-weapon" id="weaponDisplay">🧹</div>
+            </div>
+            <div class="character" id="buddyChar">
+                <div class="char-avatar">🧸</div>
+                <div class="char-name">Buddy Bear</div>
+            </div>
+        </div>
+        <button id="hitBtn" onclick="executeHit()" style="background: #e63946; width: 100%;">HIT BUDDY BEAR! 🔨</button>
+        <div class="dialogue-box" id="dialogueOutput" style="margin-top: 15px;">
+            Buddy Bear: "I am ready for my punishment... 🥺"
+        </div>
+    </div>
+
+    <script>
+        let effectInterval;
+        let hitCount = 0;
+
+        window.onload = function() {
+            startEffects(600); // Background ambient stars/flowers
+        }
+
+        function nextStep(current, next) {
+            document.getElementById('step' + current).style.display = 'none';
+            document.getElementById('step' + next).style.display = 'block';
+            burstElements();
+        }
+
+        function selectWeapon(icon, name, cardElement) {
+            document.querySelectorAll('.weapon-card').forEach(card => card.classList.remove('selected'));
+            cardElement.classList.add('selected');
+            document.getElementById('weaponDisplay').innerText = icon;
+            document.getElementById('dialogueOutput').innerText = `Taffi equipped ${name}! Buddy bear is scared... 😰`;
+        }
+
+        function executeHit() {
+            const hitBtn = document.getElementById('hitBtn');
+            const taffi = document.getElementById('taffiChar');
+            const weapon = document.getElementById('weaponDisplay');
+            const buddy = document.getElementById('buddyChar');
+            const dialogue = document.getElementById('dialogueOutput');
+            
+            const sorryMessages = [
+                "\"Aww! I am so sorry! 🥺\"", 
+                "\"Ouch! I promise never to do it again! 💔\"",
+                "\"Please forgive your silly bear! 🧸\"", 
+                "\"I deserve this hit... Sorry Taffi! 🌹\"",
+                "\"Forgive me, my queen! 💖\"", 
+                "\"I am 10000x sorry! Please smile! 🥰\""
+            ];
+
+            hitBtn.disabled = true;
+            taffi.style.animation = 'taffiAttack 0.2s ease-in-out';
+            weapon.style.animation = 'weaponSwing 0.2s ease-in-out';
+            
+            setTimeout(() => {
+                buddy.style.animation = 'buddyBearHit 0.4s ease-in-out';
+                spawnParticles(buddy);
+                dialogue.innerText = "Buddy Bear: " + sorryMessages[Math.floor(Math.random() * sorryMessages.length)];
+                hitCount++;
+            }, 100);
+
+            setTimeout(() => {
+                taffi.style.animation = ''; weapon.style.animation = ''; buddy.style.animation = '';
+                hitBtn.disabled = false;
+            }, 500);
+        }
+
+        function startEffects(speed) {
+            if(effectInterval) clearInterval(effectInterval);
+            effectInterval = setInterval(createFloatingElement, speed);
+        }
+        
+        function createFloatingElement() {
+            const elements = ['🌸', '✨', '🌹', '⭐', '💖', '🧸'];
+            const element = document.createElement('div');
+            element.classList.add('element');
+            element.innerText = elements[Math.floor(Math.random() * elements.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(element);
+            setTimeout(() => element.remove(), 4000);
+        }
+
+        function spawnParticles(target) {
+            const rect = target.getBoundingClientRect();
+            const fx = ['💥', '✨', '⭐', '❤️'];
+            for(let i = 0; i < 4; i++) {
+                const p = document.createElement('div');
+                p.classList.add('hit-effect');
+                p.innerText = fx[Math.floor(Math.random() * fx.length)];
+                p.style.left = (rect.left + window.scrollX + 35) + 'px';
+                p.style.top = (rect.top + window.scrollY + 15) + 'px';
+                p.style.setProperty('--mx', (Math.random() - 0.5) * 120 + 'px');
+                p.style.setProperty('--my', (Math.random() - 0.5) * 120 + 'px');
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 500);
+            }
+        }
+        
+        function burstElements() { for(let i=0; i<8; i++) createFloatingElement(); }
+    </script>
+</body>
+</html>
